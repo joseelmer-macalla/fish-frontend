@@ -2,7 +2,14 @@
 
 import { useMemo } from "react";
 import { AgCharts } from "ag-charts-react";
-import type { AgChartOptions } from "ag-charts-community";
+import {
+  CategoryAxisModule,
+  LegendModule,
+  LineSeriesModule,
+  ModuleRegistry,
+  NumberAxisModule,
+  type AgChartOptions,
+} from "ag-charts-community";
 import {
   SensorData,
   SensorProperty,
@@ -10,12 +17,20 @@ import {
   ChartMode,
 } from "../../types/sensor-data";
 import styles from "./SensorLineChart.module.css";
+import { DateTime } from "luxon";
 
 interface SensorLineChartProps {
   data: SensorData[];
   selectedProperties: SensorProperty[];
   chartMode: ChartMode;
 }
+
+ModuleRegistry.registerModules([
+  LineSeriesModule,
+  NumberAxisModule,
+  CategoryAxisModule,
+  LegendModule,
+]);
 
 function createCombinedChartOptions(
   data: SensorData[],
@@ -99,6 +114,11 @@ function createSeparateChartOptions(
       },
     ],
     legend: { enabled: false },
+    formatter: {
+      x: (params: any) => {
+        return DateTime.fromISO(params.value).toFormat("MMM dd yyyy");
+      },
+    },
   } as unknown as AgChartOptions;
 }
 

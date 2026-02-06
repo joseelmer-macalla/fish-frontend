@@ -6,6 +6,7 @@ import { ColDef, ValueFormatterParams } from "ag-grid-community";
 import { AllCommunityModule, ModuleRegistry } from "ag-grid-community";
 import { SensorData } from "../../types/sensor-data";
 import styles from "./SensorDataTable.module.css";
+import { DateTime } from "luxon";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -22,7 +23,7 @@ const formatNumber = (params: ValueFormatterParams): string => {
 const formatDateTime = (params: ValueFormatterParams): string => {
   const value = params.value;
   if (!value) return "—";
-  return new Date(value).toLocaleString();
+  return DateTime.fromISO(value).toFormat("MMM dd yyyy");
 };
 
 export function SensorDataTable({ data }: SensorDataTableProps) {

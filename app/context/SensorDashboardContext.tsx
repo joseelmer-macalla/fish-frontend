@@ -45,7 +45,7 @@ export function SensorDashboardProvider({
   const [selectedProperties, setSelectedProperties] = useState<
     SensorProperty[]
   >(SENSOR_PROPERTIES.map((property) => property.key));
-  const [chartMode, setChartMode] = useState<ChartMode>("combined");
+  const [chartMode, setChartMode] = useState<ChartMode>("separate");
 
   const handleSetSelectedProperties = useCallback(
     (properties: SensorProperty[]) => {

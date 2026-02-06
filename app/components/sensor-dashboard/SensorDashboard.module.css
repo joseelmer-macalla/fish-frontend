@@ -34,9 +34,10 @@
 .controls {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.5rem;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 
 .loading {

@@ -21,6 +21,8 @@ function DashboardContent() {
     dateTo: dateRange.to,
   });
 
+  console.log(chartMode);
+
   return (
     <div className={styles.content}>
       <div className={styles.controls}>
@@ -55,7 +57,7 @@ function DashboardContent() {
             <div className={styles.chartView}>
               <div className={styles.chartControls}>
                 <PropertySelector />
-                <ChartModeToggle />
+                {/* <ChartModeToggle /> */}
               </div>
               <SensorLineChart
                 data={data}
@@ -76,7 +78,7 @@ export function SensorDashboard() {
       <div className={styles.dashboard}>
         <header className={styles.header}>
           <h1 className={styles.title}>Water Quality Monitoring</h1>
-          <p className={styles.subtitle}>Real-time sensor data dashboard</p>
+          <p className={styles.subtitle}>Fish pond sensor data dashboard</p>
         </header>
         <DashboardContent />
       </div>

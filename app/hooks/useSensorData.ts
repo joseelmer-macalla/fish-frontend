@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { SensorData } from "../types/sensor-data";
+import { DateTime } from "luxon";
 
 interface UseSensorDataOptions {
   dateFrom?: string | null;
@@ -21,7 +22,7 @@ export function useSensorData(
   options: UseSensorDataOptions = {},
 ): UseSensorDataReturn {
   const { dateFrom, dateTo } = options;
-  const [data, setData] = useState<SensorData[]>([]);
+  const [allData, setAllData] = useState<SensorData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,12 +31,7 @@ export function useSensorData(
     setError(null);
 
     try {
-      const params = new URLSearchParams();
-      if (dateFrom) params.append("dateFrom", dateFrom);
-      if (dateTo) params.append("dateTo", dateTo);
-
-      const queryString = params.toString();
-      const url = `${API_BASE_URL}/sensor-data${queryString ? `?${queryString}` : ""}`;
+      const url = `${API_BASE_URL}/sensor-data`;
 
       const response = await fetch(url);
 
@@ -44,20 +40,46 @@ export function useSensorData(
       }
 
       const result = await response.json();
-      setData(result);
+
+      setAllData(result);
     } catch (err) {
       const errorMessage =
         err instanceof Error ? err.message : "An unknown error occurred";
       setError(errorMessage);
-      setData([]);
+      setAllData([]);
     } finally {
       setIsLoading(false);
     }
-  }, [dateFrom, dateTo]);
+  }, []);
+
+  const filteredData = useMemo(() => {
+    let result = allData;
+    if (dateFrom || dateTo) {
+      result = result.filter((item) => {
+        const itemDate = DateTime.fromISO(item.createdAt).toFormat(
+          "yyyy-MM-dd",
+        );
+        if (dateFrom) {
+          const fromDate = DateTime.fromISO(dateFrom).toFormat("yyyy-MM-dd");
+          console.log(fromDate, itemDate);
+          if (itemDate === fromDate) return true;
+          if (itemDate < fromDate) return false;
+        }
+        if (dateTo) {
+          const toDate = DateTime.fromISO(dateTo).toFormat("yyyy-MM-dd");
+          if (itemDate === toDate) return true;
+          if (itemDate > toDate) return false;
+        }
+        return true;
+      });
+    }
+    return result;
+  }, [allData, dateFrom, dateTo]);
 
   useEffect(() => {
+    console.log("triggered");
     fetchData();
   }, [fetchData]);
 
-  return { data, isLoading, error, refetch: fetchData };
+  return { data: filteredData, isLoading, error, refetch: fetchData };
 }

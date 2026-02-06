@@ -10,6 +10,7 @@
 .container :global(.ag-root-wrapper) {
   border: none;
   border-radius: 0.75rem;
+  height: "100%";
 }
 
 .container :global(.ag-header) {
