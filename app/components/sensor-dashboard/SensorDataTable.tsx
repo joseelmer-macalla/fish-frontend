@@ -37,6 +37,12 @@ export function SensorDataTable({ data }: SensorDataTableProps) {
         resizable: true,
       },
       {
+        field: "sensorId",
+        headerName: "Sensor ID",
+        sortable: true,
+        resizable: true,
+      },
+      {
         field: "stationName",
         headerName: "Station Name",
         sortable: true,

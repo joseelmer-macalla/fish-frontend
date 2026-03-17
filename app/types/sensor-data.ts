@@ -1,5 +1,6 @@
 export interface SensorData {
   id: number;
+  sensorId: string | null;
   stationName: string | null;
   temperatureSensor: number | null;
   phLevel: number | null;
